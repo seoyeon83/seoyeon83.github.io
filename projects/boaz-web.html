@@ -38,7 +38,7 @@
     <h1 class="detail-title">BOAZ 공식 웹사이트</h1>
     <p class="detail-lead">
       현재 운영 중인 빅데이터 연합 동아리 BOAZ의 공식 웹사이트입니다.
-      동아리 정보와 활동 기록을 제공하고, 반년마다 신규 기수를 모집합니다.
+      동아리 정보와 활동 기록을 제공하고 반년마다 신규 기수를 모집합니다.
     </p>
 
     <dl class="info-grid">
@@ -106,7 +106,7 @@
     <section class="part" id="infra-1">
       <p class="part-label">01</p>
       <h2>인프라 설계 의사결정 (1): 보안과 비용의 경계</h2>
-      <p class="part-lead">지켜야 할 보안을 오리진 직접 접근 차단과 DB 격리로 정의하고, 이를 유지하면서 고정비와 복잡도를 줄였습니다.</p>
+      <p class="part-lead">지켜야 할 보안을 오리진 직접 접근 차단과 DB 격리로 정의하고 이를 유지하면서 고정비와 복잡도를 줄였습니다.</p>
 
       <div class="topic">
         <h3>구성 비교</h3>
@@ -135,14 +135,14 @@
           <li>백엔드는 GitHub Actions → S3(JAR) → CodeDeploy로 배포</li>
         </ul>
 <figure class="figure"><a href="../assets/img/boaz-web/infra-normal.webp" target="_blank" rel="noopener"><img src="../assets/img/boaz-web/infra-normal.webp" width="1800" height="1020" alt="평시 AWS 인프라: Route 53, CloudFront(API·Admin·Web), 퍼블릭 서브넷 EC2-A, 프라이빗 서브넷 RDS Single-AZ, CodeDeploy 배포" loading="lazy" decoding="async"></a><figcaption>최종 설계 (평상시 구조)</figcaption></figure>
-        <div class="callout"><p>지켜야 하는 보안을 <strong>오리진 직접 접근 차단 + DB 격리</strong>로 정의하고, 이를 유지하면서 <strong>고정비와 복잡도를 줄이는 선택</strong>을 했습니다.</p></div>
+        <div class="callout"><p>지켜야 하는 보안을 <strong>오리진 직접 접근 차단 + DB 격리</strong>로 정의하고 이를 유지하면서 <strong>고정비와 복잡도를 줄이는 선택</strong>을 했습니다.</p></div>
       </div>
     </section>
 
     <section class="part" id="infra-2">
       <p class="part-label">02</p>
       <h2>인프라 설계 의사결정 (2): 고가용성은 연 4주만</h2>
-      <p class="part-lead">장애가 곧 접수 중단인 모집 기간에만 이중화하고 전환을 스크립트로 자동화해, 상시 이중화 대비 연 40% 이상 절감했습니다.</p>
+      <p class="part-lead">장애가 곧 접수 중단인 모집 기간에만 이중화하고 전환을 스크립트로 자동화해 상시 이중화 대비 연 40% 이상 절감했습니다.</p>
       <p class="part-lead">신규 기수 모집은 1년에 두 번, 2주 동안 진행됩니다. 그 기간에는 서비스가 끊기면 안 된다는 요구 사항이 있었습니다.</p>
 
       <div class="topic">
@@ -177,7 +177,7 @@
     <section class="part" id="monitoring">
       <p class="part-label">03</p>
       <h2>운영 모니터링 및 알람 (CloudWatch + SNS)</h2>
-      <p class="part-lead">평시와 모집 시즌은 인프라 구성이 달라 대시보드를 나누고, 알람 임계치는 장애로 이어지는 지점에서 거꾸로 정했습니다.</p>
+      <p class="part-lead">평시와 모집 시즌은 인프라 구성이 달라 대시보드를 나누고 알람 임계치는 장애로 이어지는 지점에서 거꾸로 정했습니다.</p>
 
       <div class="topic">
         <h3>대시보드를 두 개로 나눈 이유</h3>
@@ -241,7 +241,7 @@
         <ul>
           <li>CloudFront, WAF 지표를 보는 대시보드가 없어 증상만 보고 추측으로 진단</li>
           <li>WAF 403에는 CORS 헤더가 없어 브라우저에서는 로그인 실패로 보임</li>
-          <li>조치 뒤 재발이 없자 효과로 판단했지만, 실제로는 요청이 줄어 차단이 풀린 것</li>
+          <li>조치 뒤 재발이 없자 효과로 판단했지만 실제로는 요청이 줄어 차단이 풀린 것</li>
         </ul>
 
         <div class="callout">
@@ -277,7 +277,7 @@
         <figure class="figure"><a href="../assets/img/boaz-web/docs-spec-list.webp" target="_blank" rel="noopener"><img src="../assets/img/boaz-web/docs-spec-list.webp" width="1559" height="799" alt="자동 생성된 기능 명세서 목록 Admin 표: ADMIN-01부터 07까지 화면, HTTP method, 기능명, 상태, 협의, 우선순위, 담당" loading="lazy" decoding="async"></a><figcaption>머지 시 자동 생성되는 목록 (admin)</figcaption></figure>
         <div class="callout"><p><strong>AI로 작업해도 같은 형식:</strong> AGENTS.md(기준 자료, 금지 사항, 작업 절차, PR 전 확인 목록)와 Claude Code 스킬 3개(명세 이전, 코드 변경 반영, 테스트 명세 작성)를 저장소에 포함</p></div>
 
-        <h4>② 프론트엔드 합의: PR을 열어 둔 채 회의로 다듬고, 합의 후 머지</h4>
+        <h4>② 프론트엔드 합의: PR을 열어 둔 채 회의로 다듬고 합의 후 머지</h4>
         <ol class="flow-grid" aria-label="프론트엔드 합의 흐름">
           <li><strong>명세 PR 작성</strong>기능 담당 팀원</li>
           <li><strong>협의 포인트 정리</strong>회의록에 AI로 먼저 정리, 답할 수 있는 건 먼저 답변</li>
@@ -294,7 +294,7 @@
             <tbody>
               <tr><td>코드 변경 알림은 봇 코멘트로, 머지는 막지 않음</td><td>PR 템플릿 체크 칸은 습관적으로 "없음"을 골라 기각, 다른 저장소 이슈 자동 생성은 토큰 관리 부담으로 기각, 주 1회 대조는 놓치는 일이 생기면 추가</td></tr>
               <tr><td>자동 생성 파일은 main에서만 갱신</td><td>처음엔 PR마다 봇이 목록을 커밋 → admin PR 머지 후 열려 있던 PR 2개가 충돌한 날 구조 변경</td></tr>
-              <tr><td>합의는 PR을 열어 둔 채 다듬고, 합의 후 머지</td><td>처음엔 "협의 중"으로 먼저 머지하는 절차를 설계 → 혼자 먼저 검토하면 수정이 또 생겨 공유와 논의에 시간이 두 배로 듦. 기능이 커지고 일정이 촉박해 회의 방식에 맞춰 바꿈</td></tr>
+              <tr><td>합의는 PR을 열어 둔 채 다듬고 합의 후 머지</td><td>처음엔 "협의 중"으로 먼저 머지하는 절차를 설계 → 혼자 먼저 검토하면 수정이 또 생겨 공유와 논의에 시간이 두 배로 듦. 기능이 커지고 일정이 촉박해 회의 방식에 맞춰 바꿈</td></tr>
               <tr><td>코드(dev) 기준 이전, 노션과 차이는 명세마다 기록</td><td>어느 쪽이 맞는지는 사람이 정함. 확인 못 한 내용은 "검토 필요"로 남기고 추측으로 채우지 않음</td></tr>
             </tbody>
           </table>
